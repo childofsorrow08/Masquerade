@@ -1,0 +1,28 @@
+# repo stuff
+build
+
+# IDE
+.cache
+
+# VSCode
+.vscode
+*.code-workspace
+
+# Emacs
+*~
+
+# local stuff
+deprecated
+hidden
+qemu.log
+serial.log
+
+# Binary files
+*.elf
+*.efi
+*.iso
+*.img
+*.bin
+
+# No need to ignore bios files
+!web/bios/*.bin

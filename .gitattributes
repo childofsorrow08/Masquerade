@@ -1,0 +1,27 @@
+# Project languages
+*.c								linguist-language=C
+*.h								linguist-language=C
+
+*.cpp							linguist-language=C++
+*.hpp							linguist-language=C++
+
+*.s								linguist-language=Assembly
+*.S								linguist-language=Assembly
+*.asm							linguist-language=Assembly
+*.inc							linguist-language=Assembly
+
+# Project configurations and scripts
+*.cmake							linguist-language=CMake
+*.mk							linguist-language=Makefile
+*.lua                           linguist-language=Lua
+
+# I don't want this in project statistic
+**/web/**						linguist-vendored
+**/scripts/**					linguist-vendored
+**/resources/**					linguist-vendored
+**/third-party/**				linguist-vendored
+
+**/fasm/**				        linguist-vendored
+**/fasm-bin/**				    linguist-vendored
+**/lua/**				        linguist-vendored
+**/lua-bin/**				    linguist-vendored

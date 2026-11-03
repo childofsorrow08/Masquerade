@@ -36,12 +36,14 @@ print("[INFO] Current OS: " .. current_os)
 
 -- now we need to define some build metadata
 -- for info/debug output inside OS
-  build_metadata = {
+build_metadata = {
     build_time = os.date("%Y-%m-%d %H:%M:%S"),
 
     assembler = ("Fasm " .. tools.fasm.version),
     lua = ("Lua " .. tools.lua.version),
     -- add C compiler when i write one :)
+
+    kernel_ver = ("Kernel version: " project.modules.kernel.version)
 
     arch = barch,
 }

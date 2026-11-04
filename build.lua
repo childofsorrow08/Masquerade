@@ -43,7 +43,7 @@ build_metadata = {
     lua = ("Lua " .. tools.lua.version),
     -- add C compiler when i write one :)
 
-    kernel_ver = ("Kernel version: " project.modules.kernel.version)
+    kernel_ver = ("Kernel version: " .. project.modules.kernel.version),
 
     arch = barch,
 }

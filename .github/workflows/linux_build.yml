@@ -1,0 +1,32 @@
+name: Linux build via scripts
+
+on:
+  push:
+    branches:
+      - 'ongoing/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Linux ${{ matrix.arch }} ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ['86', '64']
+        mode: [debug, release]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Build
+        env:
+          BUILD_SCRIPT: scripts/linux_build_${{ matrix.mode }}_${{ matrix.arch }}.sh
+        run: bash "$BUILD_SCRIPT"
+

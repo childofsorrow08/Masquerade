@@ -24,6 +24,10 @@ function build_kernel()
 
     mkdir(build_dir)
 
-    local src_file = kernel_root .. "/src/main.asm"
+    local src_file
+
+    if arch == "X86" then src_file = kernel_root .. "/src/main_86.asm" end
+    if arch == "X86_64" then src_file = kernel_root .. "/src/main_64.asm" end
+
     assemble(src_file, output, "")
 end

@@ -19,7 +19,7 @@ dofile(paths.config.tools)
 
 -- some debug printing
 print("[INFO] Current target: " .. target)
-print("[INFO] Current binary type: " .. type)
+print("[INFO] Current binary type: " .. build_type)
 print("[INFO] Current binary architecture: " .. arch)
 print("[INFO] Current OS: " .. current_os)
 

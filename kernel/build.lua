@@ -1,5 +1,5 @@
 function build_kernel()
-    local variant = paths.kernel.variants[arch][type]
+    local variant = paths.kernel.variants[arch][build_type]
     local output = variant.binary
     mkdir(variant.build_dir)
     local src_file = paths.kernel.sources[arch]

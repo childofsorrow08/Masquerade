@@ -1,6 +1,5 @@
-local value_type = ...
 local root = script_path:match("^(.*)[/\\]") or "."
-local variant = arch:lower() .. "-" .. type:lower()
+local variant = arch:lower() .. "-" .. build_type:lower()
 
 -- worst practice in the world
 -- all paths hardcoded inside one file!
@@ -105,7 +104,7 @@ paths = {
 -- on windows paths must use backslashes
 function windows_paths(entries)
     for key, value in pairs(entries) do
-        if value_type(value) == "table" then
+        if type(value) == "table" then
             windows_paths(value)
         else
             entries[key] = value:gsub("/", "\\")

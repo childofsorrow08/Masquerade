@@ -1,4 +1,4 @@
-function package()
+function package_iso()
     build()
 
     mkdir(paths.iso.grub_dir)

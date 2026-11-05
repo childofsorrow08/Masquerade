@@ -16,5 +16,10 @@ function assemble(source, output, flags)
 
     fasm_cmd = table.concat(fasm_args, " ")
     print("[INFO] Assembling: " .. fasm_cmd)
-    os.execute(fasm_cmd)
+    local ok = os.execute(fasm_cmd)
+
+    if ok ~= true and ok ~= 0 then
+        print("[ERROR] Assembly failed: " .. source)
+        return 1
+    end
 end

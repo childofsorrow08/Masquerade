@@ -1,0 +1,10 @@
+MB1_HEADER_MAGIC = 0x1BADB002
+MB1_HEADER_FLAGS = 0x00000003
+MB1_CHECKSUM = -(MB1_HEADER_MAGIC + MB1_HEADER_FLAGS)
+
+align 4
+multiboot1_header_start:
+    dd MB1_HEADER_MAGIC
+    dd MB1_HEADER_FLAGS
+    dd MB1_CHECKSUM
+multiboot1_header_end:

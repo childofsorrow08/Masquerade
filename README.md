@@ -39,4 +39,14 @@ Then run the appropriate build script from the `scripts` directory:
 | x86_64 Release | `windows_build_release_64.bat` | `linux_build_release_64.sh` |
 | x86_64 Debug | `windows_build_debug_64.bat` | `linux_build_debug_64.sh` |
 
-Building on Masquerade itself: TODO :)
+> [!NOTE]
+> These scripts only compile the project's module binaries, but do not package them into an `.iso` image.
+> To create a bootable GRUB ISO, run Lua with `TARGET=PACKAGE`:
+>
+> ```sh
+> lua build.lua TARGET=PACKAGE ARCH=X86 BIN_TYPE=DEBUG
+> ```
+>
+> Use `ARCH=X86_64` or `BIN_TYPE=RELEASE` for other variants.
+>
+> Packaging requires `grub-mkrescue`, and `xorriso`.

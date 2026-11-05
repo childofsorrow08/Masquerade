@@ -1,8 +1,19 @@
 -- file call args
 script_path = arg[0]
-built_target = arg[1]
-binary_arch = arg[2]
-binary_type = arg[3]
+
+for _, value in ipairs(arg) do
+    local target_match = value:match("^TARGET=(.-)$")
+    local arch_match   = value:match("^ARCH=(.-)$")
+    local type_match   = value:match("^BIN_TYPE=(.-)$")
+
+    if target_match then target = target_match end
+    if arch_match   then arch   = arch_match end
+    if type_match   then type   = type_match end
+end
+
+if target ~= "BUILD" then target = "PACKAGE" end
+if type ~= "RELEASE" then type = "DEBUG" end
+if arch ~= "X86_64" then arch = "X86" end
 
 -- various paths
 project_root = script_path:match("^(.*)[/\\]") or "."
@@ -14,21 +25,12 @@ conf_dir = project_root .. "/conf"
 dofile(conf_dir .. "/project.lua")
 dofile(conf_dir .. "/tools.lua")
 
--- need to set default values for args if they are not provided
-if built_target ~= "TARGET=BUILD" then built_target = "TARGET=PACKAGE" end
-if binary_type ~= "BIN_TYPE=RELEASE" then binary_type = "BIN_TYPE=DEBUG" end
-if binary_arch ~= "ARCH=X86_64" then binary_arch = "ARCH=X86" end
-
 if os.getenv("OS") == "Windows_NT" then current_os = "Windows_NT" end
 current_os = (io.popen("uname -s 2>/dev/null"):read("*l") == "Linux" and "Linux" or current_os)
 if not current_os then error("[ERROR] Unsupported operating system") end
 current_os = current_os:lower()
 
--- deleting the prefix from the args to get the actual values
--- because i want clean debug output :)
-target = built_target:match("TARGET=(.*)")
-type = binary_type:match("BIN_TYPE=(.*)")
-arch = binary_arch:match("ARCH=(.*)")
+-- some debug printing
 print("[INFO] Current target: " .. target)
 print("[INFO] Current binary type: " .. type)
 print("[INFO] Current binary architecture: " .. arch)

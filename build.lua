@@ -50,10 +50,11 @@ build_metadata = {
     arch = barch,
 }
 
+dofile(conf_dir .. "/func/files.lua")
 dofile(conf_dir .. "/func/assemble.lua")
 dofile(conf_dir .. "/func/mkdir.lua")
 
-dofile(project.modules.kernel.build)
+dofile(project_root .. "/" .. project.modules.kernel.build)
 
 dofile(conf_dir .. "/targets/build.lua")
 dofile(conf_dir .. "/targets/package.lua")

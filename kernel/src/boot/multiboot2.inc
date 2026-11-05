@@ -28,6 +28,7 @@ muiltiboot2_fb_tag_start:
 
 muiltiboot2_fb_tag_end:
 
+    align 8
     dw 0
     dw 0
     dd 8

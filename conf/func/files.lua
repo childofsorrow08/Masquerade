@@ -1,10 +1,25 @@
 function shell_quote(value)
-
     if current_os == "windows_nt" then
         return '"' .. value:gsub('"', '""') .. '"'
     end
 
     return "'" .. value:gsub("'", "'\\''") .. "'"
+end
+
+function command_line(executable, arguments, flags)
+    local parts = { shell_quote(executable) }
+
+    for _, value in ipairs(arguments) do
+        parts[#parts + 1] = shell_quote(value)
+    end
+
+    if flags and flags ~= "" then parts[#parts + 1] = flags end
+
+    local command = table.concat(parts, " ")
+
+    if current_os == "windows_nt" then return '"' .. command .. '"' end
+
+    return command
 end
 
 function run_command(command)

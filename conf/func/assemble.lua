@@ -7,14 +7,7 @@ function assemble(source, output, flags)
         bin = tools.fasm.binaries.linux.x86_64
     end
 
-    local fasm_args = {
-        shell_quote(project_root .. "/" .. bin),
-        shell_quote(source),
-        shell_quote(output),
-        flags
-    }
-
-    local fasm_cmd = table.concat(fasm_args, " ")
+    local fasm_cmd = command_line(bin, {source, output}, flags)
     print("[INFO] Assembling: " .. fasm_cmd)
     local ok = os.execute(fasm_cmd)
 

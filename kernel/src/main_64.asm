@@ -9,6 +9,7 @@ use32
 
 _start32:
     cli
+    cld
 
     mov esp, stack_top
 

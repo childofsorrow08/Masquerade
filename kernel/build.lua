@@ -22,6 +22,7 @@ function build_kernel()
         output = project.modules.kernel.x86_64_release_bin
     end
 
+    output = project_root .. "/" .. output
     mkdir(build_dir)
 
     local src_file
@@ -58,4 +59,5 @@ function build_kernel()
     file:close()
 
     print("[INFO] Kernel assembled and ready: ".. output)
+    return output
 end

@@ -1,16 +1,16 @@
 format ELF executable 3 at 0x100000
 entry _start32
 
-segment readable writeable ; data / bss
+segment readable ; rodata
 include "boot/multiboot1.inc"
 include "boot/multiboot2.inc"
-include "boot/bss_86.inc"
 
 msg_err_mb1:
     db "Multiboot1 detected, please use Multiboot2.", 10
     db "Multiboot1 is outdated and not supported.", 0
 
-segment readable ; rodata
+segment readable writeable ; data / bss
+include "boot/bss_86.inc"
 
 segment readable executable ; text
 

@@ -1,17 +1,6 @@
 format ELF executable 3 at 0x100000
 entry _start32
 
-segment readable ; rodata
-include "boot/multiboot1.inc"
-include "boot/multiboot2.inc"
-
-msg_err_mb1:
-    db "Multiboot1 detected, please use Multiboot2.", 10
-    db "Multiboot1 is outdated and not supported.", 0
-
-segment readable writeable ; data / bss
-include "boot/bss_86.inc"
-
 segment readable executable ; text
 
 ; ------------------------------
@@ -43,8 +32,6 @@ _bad_multiboot:
     ; we simply do nothing
     cmp eax, 0x2BADB002
     jnz .hltloop
-
-    cld
 
     ; bootloader leaves junk on the screen
     ; and I hate it
@@ -78,3 +65,17 @@ _bad_multiboot:
     .hltloop:
         hlt
         jmp .hltloop
+
+; -----------------------------
+; segment readable executable | text
+
+segment readable ; rodata
+    include "boot/multiboot1.inc"
+    include "boot/multiboot2.inc"
+
+    msg_err_mb1:
+        db "Multiboot1 detected, please use Multiboot2.", 10
+        db "Multiboot1 is outdated and not supported.", 0
+
+segment readable writeable ; data / bss
+    include "boot/bss_86.inc"

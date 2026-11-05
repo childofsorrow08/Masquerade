@@ -1,13 +1,20 @@
-format ELF executable 3
+format ELF executable 3 at 0x100000
 entry _start32
 
-segment readable executable at 0x100000
+segment readable
+include "boot/multiboot1.inc"
+include "boot/multiboot2.inc"
+include "boot/bss_64.inc"
+
+msg_err_mb1:
+    db "Multiboot1 detected, please use Multiboot2.", 10
+    db "Multiboot1 is outdated and not supported.", 0
+
+segment readable executable
 
 ; ------------------------------
 
 use32
-include "boot/multiboot1.inc"
-include "boot/multiboot2.inc"
 
 _start32:
     cli

@@ -24,10 +24,7 @@ paths = {
         root = root .. "/kernel",
         build_script = root .. "/kernel/build.lua",
 
-        sources = {
-            X86 = root .. "/kernel/src/main_86.asm",
-            X86_64 = root .. "/kernel/src/main_64.asm",
-        },
+        source = root .. "/kernel/src/main.asm",
 
         variants = {
             X86 = {

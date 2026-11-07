@@ -2,7 +2,7 @@ function build_kernel()
     local variant = paths.kernel.variants[arch][build_type]
     local output = variant.binary
     mkdir(variant.build_dir)
-    local src_file = paths.kernel.sources[arch]
+    local src_file = paths.kernel.source
 
     local ok = assemble(src_file, output, "")
     if ok == 1 then return 1 end

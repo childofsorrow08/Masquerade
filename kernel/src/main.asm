@@ -25,11 +25,16 @@ _start32:
 
     call _gdt_init
 
+match =X86_64, ARCH {
+    use64
+}
+
     call _main
 
     .hltloop:
         hlt
         jmp .hltloop
+
 
 _main:
 
@@ -43,6 +48,10 @@ _main:
     ; init system call
 
     ret
+
+; _bad_multiboot label should always
+; be compiled under x32 code
+match =X86_64, ARCH { use32 }
 
 _bad_multiboot:
     ; don't know under what circumstances this might happen,
@@ -88,7 +97,7 @@ _bad_multiboot:
 ; segment readable executable | text
 define TEXT 1
 
-    include "boot/gdt_86.inc"
+    include "boot/gdt.inc"
 
 restore TEXT
 segment readable ; rodata
@@ -105,8 +114,8 @@ segment readable writeable ; data / bss
 define DATA 1
 define BSS 1
 
-    include "boot/gdt_86.inc"
-    include "boot/bss_86.inc"
+    include "boot/gdt.inc"
+    include "boot/bss.inc"
 
 restore DATA
 restore BSS

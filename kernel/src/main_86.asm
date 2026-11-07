@@ -1,5 +1,6 @@
 format ELF executable 3 at 0x100000
 entry _start32
+use32
 
 ; multiboot headers must be at the beginning of the binary
 ; so include these files separately from the others
@@ -10,8 +11,6 @@ segment readable ; rodata
 segment readable executable ; text
 
 ; ------------------------------
-
-use32
 
 _start32:
     cli
@@ -24,14 +23,26 @@ _start32:
 
     mov [multiboot_info], ebx
 
+    call _gdt_init
+
     call _main
 
-_main:
-
-    ; _main should never be here
     .hltloop:
         hlt
         jmp .hltloop
+
+_main:
+
+    ; todo:
+    ; framebuffer
+    ; filesystem
+    ; root mount
+    ; various drivers
+
+    ; todo:
+    ; init system call
+
+    ret
 
 _bad_multiboot:
     ; don't know under what circumstances this might happen,
@@ -75,13 +86,27 @@ _bad_multiboot:
 
 ; -----------------------------
 ; segment readable executable | text
+define TEXT 1
 
+    include "boot/gdt_86.inc"
+
+restore TEXT
 segment readable ; rodata
+define RODATA 1
+
     msg_err_mb1:
         db "Multiboot1 detected, please use Multiboot2.", 10
         db "Multiboot1 is outdated and not supported.", 0
 
     include "resources/font_8x16.inc"
 
+restore RODATA
 segment readable writeable ; data / bss
+define DATA 1
+define BSS 1
+
+    include "boot/gdt_86.inc"
     include "boot/bss_86.inc"
+
+restore DATA
+restore BSS

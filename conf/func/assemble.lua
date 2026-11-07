@@ -7,7 +7,12 @@ function assemble(source, output, flags)
         bin = tools.fasm.binaries.linux.x86_64
     end
 
-    local fasm_cmd = command_line(bin, {source, output}, flags)
+    local fasm_cmd = command_line(
+        bin,
+        {"-dARCH=" .. arch, source, output},
+        flags
+    )
+
     print("[INFO] Assembling: " .. fasm_cmd)
     local ok = os.execute(fasm_cmd)
 

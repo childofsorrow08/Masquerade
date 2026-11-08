@@ -19,45 +19,45 @@ match =X86, ARCH {
         inc ebx
         jz .full
 
-    .draw:
-        rdrand eax
-        jnc .draw
-        mul ebx
-        mov ecx, edx
-        cmp eax, ebx
-        jae .result
+        .draw:
+            rdrand eax
+            jnc .draw
+            mul ebx
+            mov ecx, edx
+            cmp eax, ebx
+            jae .result
 
-        mov esi, eax
-        mov eax, ebx
-        neg eax
-        xor edx, edx
-        div ebx
-        mov edi, edx
-        cmp esi, edi
-        jae .result
+            mov esi, eax
+            mov eax, ebx
+            neg eax
+            xor edx, edx
+            div ebx
+            mov edi, edx
+            cmp esi, edi
+            jae .result
 
-    .retry:
-        rdrand eax
-        jnc .retry
-        mul ebx
-        cmp eax, edi
-        jb .retry
-        mov ecx, edx
+        .retry:
+            rdrand eax
+            jnc .retry
+            mul ebx
+            cmp eax, edi
+            jb .retry
+            mov ecx, edx
 
-    .result:
-        mov eax, ecx
-        add eax, [esp + 16]
-        jmp .done
+        .result:
+            mov eax, ecx
+            add eax, [esp + 16]
+            jmp .done
 
-    .full:
-        rdrand eax
-        jnc .full
+        .full:
+            rdrand eax
+            jnc .full
 
-    .done:
-        pop edi
-        pop esi
-        pop ebx
-        ret
+        .done:
+            pop edi
+            pop esi
+            pop ebx
+            ret
 }
 
 match =X86_64, ARCH {
@@ -67,37 +67,37 @@ match =X86_64, ARCH {
         inc ecx
         jz .full
 
-    .draw:
-        rdrand eax
-        jnc .draw
-        mul ecx
-        mov esi, edx
-        cmp eax, ecx
-        jae .result
+        .draw:
+            rdrand eax
+            jnc .draw
+            mul ecx
+            mov esi, edx
+            cmp eax, ecx
+            jae .result
 
-        mov r8d, eax
-        mov eax, ecx
-        neg eax
-        xor edx, edx
-        div ecx
-        mov r9d, edx
-        cmp r8d, r9d
-        jae .result
+            mov r8d, eax
+            mov eax, ecx
+            neg eax
+            xor edx, edx
+            div ecx
+            mov r9d, edx
+            cmp r8d, r9d
+            jae .result
 
-    .retry:
-        rdrand eax
-        jnc .retry
-        mul ecx
-        cmp eax, r9d
-        jb .retry
-        mov esi, edx
+        .retry:
+            rdrand eax
+            jnc .retry
+            mul ecx
+            cmp eax, r9d
+            jb .retry
+            mov esi, edx
 
-    .result:
-        lea eax, [rsi + rdi]
-        ret
+        .result:
+            lea eax, [rsi + rdi]
+            ret
 
-    .full:
-        rdrand eax
-        jnc .full
-        ret
+        .full:
+            rdrand eax
+            jnc .full
+            ret
 }

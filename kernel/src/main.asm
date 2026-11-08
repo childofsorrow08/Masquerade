@@ -109,6 +109,10 @@ define TEXT 1
 
     include "boot/gdt.inc"
 
+match =X86_64, ARCH { use64 }
+
+    include "func/rand.inc"
+
 restore TEXT
 segment readable ; rodata
 define RODATA 1

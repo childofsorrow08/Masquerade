@@ -13,7 +13,7 @@ match =X86, ARCH {
             jmp 0x08:.reload_cs
 
         .reload_cs:
-            ret
+            jmp _after_gdt
     \}
 
     match =1, DATA \{

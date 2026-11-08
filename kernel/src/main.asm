@@ -23,10 +23,21 @@ _start32:
 
     mov [multiboot_info], ebx
 
-    call _gdt_init
+    ; jmp avoids carrying a 32-bit return
+    ; address into long mode,
+    ; if we are using x64 kernel
+    jmp _gdt_init
 
+_after_gdt:
 match =X86_64, ARCH {
+    ; if we are using x64 kernel
+    ; then gdt does long jump
+    ; so now kernel is x64 bit
     use64
+
+    ; also stack using another
+    ; register in 64 bit
+    mov rsp, stack_top
 }
 
     call _main
@@ -34,7 +45,6 @@ match =X86_64, ARCH {
     .hltloop:
         hlt
         jmp .hltloop
-
 
 _main:
 

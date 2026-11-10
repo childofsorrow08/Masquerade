@@ -2,7 +2,6 @@ format ELF executable 3 at 0x100000
 entry _start32
 use32
 
-
 include "macro.inc"
 
 ; multiboot headers must be at the beginning of the binary

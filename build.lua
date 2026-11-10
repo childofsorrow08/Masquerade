@@ -11,8 +11,18 @@ for _, value in ipairs(arg) do
     if type_match then build_type = type_match end
 end
 
-if target ~= "BUILD" and target ~= "FONTS"
-    and target ~= "TESTISO" and target ~= "TESTELF" then target = "PACKAGE" end
+local checktarget(target) {
+    if target == "BUILD" then return true end
+    if target == "PACKAGE" then return true end
+
+    if target == "TESTISO" then return true end
+    if target == "TESTELF" then return true end
+
+    if target == "FONTS" then return true end
+}
+
+local checktarget = checktarget(target)
+if checktarget ~= true then target = "PACKAGE" end
 if build_type ~= "RELEASE" then build_type = "DEBUG" end
 if arch ~= "X86_64" then arch = "X86" end
 

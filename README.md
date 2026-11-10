@@ -49,4 +49,6 @@ Then run the appropriate build script from the `scripts/build` directory:
 >
 > Use `ARCH=X86_64` or `BIN_TYPE=RELEASE` for other variants.
 >
-> Packaging requires `grub-mkrescue`, and `xorriso`.
+> Packaging requires `grub` and `xorriso`.
+>
+> If you're as crazy as I am, you can install the kernels into your `/boot` directory (if you're using Linux) to test them using your bootloader by running this script: `scripts/install.sh`. I recommend GRUB and Multiboot2. Behavior with other bootloaders hasn't been tested, and Multiboot1 is currently not supported. You still need to add bootloader entries by yourself.

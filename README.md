@@ -39,7 +39,7 @@ Then run the appropriate build script from the `scripts/build` directory:
 | x86_64 Release | `windows_build_release_64.bat` | `linux_build_release_64.sh` |
 | x86_64 Debug | `windows_build_debug_64.bat` | `linux_build_debug_64.sh` |
 
-> [!NOTE]
+> [!TIP]
 > These scripts only compile the project's module binaries, but do not package them into an `.iso` image.
 > To create a bootable GRUB ISO, run Lua with `TARGET=PACKAGE`:
 >
@@ -50,5 +50,6 @@ Then run the appropriate build script from the `scripts/build` directory:
 > Use `ARCH=X86_64` or `BIN_TYPE=RELEASE` for other variants.
 >
 > Packaging requires `grub` and `xorriso`.
->
+
+> [!TIP]
 > If you're as crazy as I am, you can install the kernels into your `/boot` directory (if you're using Linux) to test them using your bootloader by running this script: `scripts/install.sh`. I recommend GRUB and Multiboot2. Behavior with other bootloaders hasn't been tested, and Multiboot1 is currently not supported. You still need to add bootloader entries by yourself.

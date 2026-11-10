@@ -51,6 +51,9 @@ Then run the appropriate build script from the `scripts/build` directory:
 >
 > Packaging requires `grub` and `xorriso`.
 
+<!-- This is an HTML comment -->
+<!-- https://github.com/DavidAnson/markdownlint/blob/v0.41.1/doc/md028.md -->
+
 > [!TIP]
 > If you're as crazy as I am, you can install the kernels into your `/boot` directory (if you're using Linux) to test them using your bootloader by running this script: `scripts/install.sh`. I recommend GRUB and Multiboot2. Behavior with other bootloaders hasn't been tested, and Multiboot1 is currently not supported. You still need to add bootloader entries by yourself.
 

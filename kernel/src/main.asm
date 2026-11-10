@@ -79,6 +79,13 @@ match =DEBUG, BIN_TYPE {
     call _serial_write
 }
 
+    call _tss_init
+
+match =DEBUG, BIN_TYPE {
+    call _serial_init
+    mov esi, msg_debug_tss
+    call _serial_write
+}
     call _main
 
 match =DEBUG, BIN_TYPE {
@@ -181,7 +188,10 @@ match =DEBUG, BIN_TYPE {
         db "boot: gdt ready", 10, 0
 
     msg_debug_regclean:
-        db "boot: registers cleaned"
+        db "boot: registers cleaned", 10, 0
+
+    msg_debug_tss:
+        db "boot: tss ready", 10, 0
 
     msg_debug_main:
         db "main: entered", 10, 0

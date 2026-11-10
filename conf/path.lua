@@ -28,7 +28,7 @@ paths = {
         root = root .. "/kernel",
         build_script = root .. "/kernel/build.lua",
 
-        source = root .. "/kernel/src/main.asm",
+        source = root .. "/kernel/src/boot.asm",
         fonts = root .. "/kernel/src/resources/fonts",
 
         variants = {

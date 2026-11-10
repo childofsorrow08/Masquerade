@@ -7,8 +7,8 @@ for _, value in ipairs(arg) do
     local type_match = value:match("^BIN_TYPE=(.-)$")
 
     if target_match then target = target_match:upper() end
-    if arch_match then arch = arch_match end
-    if type_match then build_type = type_match end
+    if arch_match then arch = arch_match:upper() end
+    if type_match then build_type = type_match:upper() end
 end
 
 local function checktarget(target)

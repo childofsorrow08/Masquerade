@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-cd /d "%~dp0.."
+cd /d "%~dp0..\.."
 if errorlevel 1 exit /b %errorlevel%
 
 "%CD%\tools\lua-bin\win32\lua55.exe" ^

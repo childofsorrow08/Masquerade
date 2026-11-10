@@ -30,7 +30,7 @@ Clone the repository:
 git clone https://github.com/childofsorrow08/Masquerade.git
 ```
 
-Then run the appropriate build script from the `scripts` directory:
+Then run the appropriate build script from the `scripts/build` directory:
 
 | Build | Windows | Linux |
 | --- | --- | --- |

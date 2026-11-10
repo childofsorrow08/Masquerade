@@ -1,6 +1,7 @@
 # repo stuff
 build
 
+
 # IDE
 .cache
 
@@ -24,5 +25,6 @@ serial.log
 *.img
 *.bin
 
-# No need to ignore bios files
+# No need to ignore this
 !web/bios/*.bin
+!scripts/build/

@@ -28,6 +28,6 @@ jobs:
       - name: Build
         shell: cmd
         env:
-          BUILD_SCRIPT: scripts\windows_build_${{ matrix.mode }}_${{ matrix.arch }}.bat
+          BUILD_SCRIPT: scripts\build\windows_build_${{ matrix.mode }}_${{ matrix.arch }}.bat
         run: call "%BUILD_SCRIPT%"
 

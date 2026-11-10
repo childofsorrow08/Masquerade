@@ -27,6 +27,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Build
         env:
-          BUILD_SCRIPT: scripts/linux_build_${{ matrix.mode }}_${{ matrix.arch }}.sh
+          BUILD_SCRIPT: scripts/build/linux_build_${{ matrix.mode }}_${{ matrix.arch }}.sh
         run: bash "$BUILD_SCRIPT"
 

@@ -5,6 +5,8 @@
 #
 # needed by me to test it on the
 # real hardware via GRUB
+#
+# You still need to add bootloader entries by yourself.
 
 set -euo pipefail
 

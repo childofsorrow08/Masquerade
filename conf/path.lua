@@ -18,6 +18,7 @@ paths = {
         mkdir = root .. "/conf/func/mkdir.lua",
         build = root .. "/conf/targets/build.lua",
         package = root .. "/conf/targets/package.lua",
+        fonts = root .. "/conf/targets/fonts.lua",
     },
 
     kernel = {
@@ -25,6 +26,7 @@ paths = {
         build_script = root .. "/kernel/build.lua",
 
         source = root .. "/kernel/src/main.asm",
+        fonts = root .. "/kernel/src/resources/fonts",
 
         variants = {
             X86 = {
@@ -48,6 +50,10 @@ paths = {
                 },
             },
         },
+    },
+
+    assets = {
+        fonts = root .. "/assets/fonts",
     },
 
     iso = {

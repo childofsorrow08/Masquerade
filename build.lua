@@ -11,7 +11,7 @@ for _, value in ipairs(arg) do
     if type_match then build_type = type_match end
 end
 
-if target ~= "BUILD" then target = "PACKAGE" end
+if target ~= "BUILD" and target ~= "FONTS" then target = "PACKAGE" end
 if build_type ~= "RELEASE" then build_type = "DEBUG" end
 if arch ~= "X86_64" then arch = "X86" end
 
@@ -31,7 +31,9 @@ dofile(paths.kernel.build_script)
 -- targets --
 dofile(paths.config.build)
 dofile(paths.config.package)
+dofile(paths.config.fonts)
 
+if target == "FONTS" then compile_fonts() end
 if target == "BUILD" then build() end
 if target == "PACKAGE" then package_iso() end
 -- also add clean target in future

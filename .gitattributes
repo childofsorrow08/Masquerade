@@ -29,13 +29,9 @@
 # Binaries
 linux-x86                       -text
 linux-x86_64                    -text
-
-windows.exe                     -text
-
 lua55                           -text
 luac55                          -text
 
-lua55.dll                       -text
-lua55.exe                       -text
-luac55.exe                      -text
-wlua55.exe                      -text
+*.dll                           -text
+*.exe                           -text
+*.otb                           -text

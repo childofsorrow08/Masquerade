@@ -1,4 +1,5 @@
 function build()
+    compile_fonts()
     local build_dir = paths.build_dir
     mkdir(build_dir)
 

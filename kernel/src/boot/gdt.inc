@@ -25,7 +25,7 @@ match =X86, ARCH {
             dq 0x00CFFA000000FFFF
             dq 0x00CFF2000000FFFF
 
-        _x86_gdt_tss:
+        gdt_tss:
             dq 0x0000890000000067
         gdt_end:
 

@@ -138,8 +138,11 @@ define TEXT 1
 
 match =X86_64, ARCH { use64 }
 
+    include "boot/tss.inc"
+
     include "func/rand.inc"
-    include "resources/font_8x16.inc"
+
+    include "resources/fonts.inc"
 
 restore TEXT
 segment readable ; rodata
@@ -149,7 +152,12 @@ define RODATA 1
         db "Multiboot1 detected, please use Multiboot2.", 10
         db "Multiboot1 is outdated and not supported.", 0
 
-    include "resources/font_8x16.inc"
+    include "resources/fonts/IBM_VGA_8x16.inc"
+    include "resources/fonts/PhoenixEGA_8x8.inc"
+    include "resources/fonts/PhoenixEGA_8x16.inc"
+    include "resources/fonts/PhoenixVGA_8x8.inc"
+    include "resources/fonts/PhoenixVGA_8x16.inc"
+    include "resources/fonts/Wyse700b_2y_16x16.inc"
 
 restore RODATA
 segment readable writeable ; data / bss
@@ -161,6 +169,7 @@ match =X86_64, ARCH { use32 }
     include "boot/bss.inc"
 
 match =X86_64, ARCH { use64 }
+    include "boot/tss.inc"
 
 restore DATA
 restore BSS

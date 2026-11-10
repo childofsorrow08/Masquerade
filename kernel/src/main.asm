@@ -40,6 +40,12 @@ match =X86_64, ARCH {
     mov rsp, stack_top
 }
 
+match =DEBUG, BIN_TYPE {
+    call _serial_init
+    mov esi, msg_debug_gdt
+    call _serial_write
+}
+
     ; clear general-purpose registers before continuing
     ; so I know they all start at zero
     ;
@@ -67,13 +73,29 @@ match =X86_64, ARCH {
     xor r15d, r15d
 }
 
+match =DEBUG, BIN_TYPE {
+    call _serial_init
+    mov esi, msg_debug_regclean
+    call _serial_write
+}
+
     call _main
+
+match =DEBUG, BIN_TYPE {
+    mov esi, msg_debug_halt
+    call _serial_write
+}
 
     .hltloop:
         hlt
         jmp .hltloop
 
 _main:
+
+match =DEBUG, BIN_TYPE {
+    mov esi, msg_debug_main
+    call _serial_write
+}
 
     ; todo:
     ; framebuffer
@@ -142,6 +164,8 @@ match =X86_64, ARCH { use64 }
 
     include "func/rand.inc"
 
+match =DEBUG, BIN_TYPE { include "drivers/serial.inc" }
+
     include "resources/fonts.inc"
 
 restore TEXT
@@ -151,6 +175,20 @@ define RODATA 1
     msg_err_mb1:
         db "Multiboot1 detected, please use Multiboot2.", 10
         db "Multiboot1 is outdated and not supported.", 0
+
+match =DEBUG, BIN_TYPE {
+    msg_debug_gdt:
+        db "boot: gdt ready", 10, 0
+
+    msg_debug_regclean:
+        db "boot: registers cleaned"
+
+    msg_debug_main:
+        db "main: entered", 10, 0
+
+    msg_debug_halt:
+        db "main: returned, halting", 10, 0
+}
 
     include "resources/fonts/IBM_VGA_8x16.inc"
     include "resources/fonts/PhoenixEGA_8x8.inc"

@@ -9,7 +9,7 @@ function assemble(source, output, flags)
 
     local fasm_cmd = command_line(
         bin,
-        {"-dARCH=" .. arch, source, output},
+        {"-dARCH=" .. arch, "-dBIN_TYPE=" .. build_type, source, output},
         flags
     )
 

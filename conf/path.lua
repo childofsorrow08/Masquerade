@@ -8,6 +8,8 @@ paths = {
     root = root,
     build_dir = root .. "/build",
     kernel_bin = root .. "/build/kernel.elf",
+    qemu_log = root .. "/qemu.log",
+    serial_log = root .. "/serial.log",
 
     config = {
         prerequisites = root .. "/conf/prerequisites.lua",
@@ -19,6 +21,7 @@ paths = {
         build = root .. "/conf/targets/build.lua",
         package = root .. "/conf/targets/package.lua",
         fonts = root .. "/conf/targets/fonts.lua",
+        test = root .. "/conf/targets/test.lua",
     },
 
     kernel = {

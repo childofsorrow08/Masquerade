@@ -6,12 +6,13 @@ for _, value in ipairs(arg) do
     local arch_match = value:match("^ARCH=(.-)$")
     local type_match = value:match("^BIN_TYPE=(.-)$")
 
-    if target_match then target = target_match end
+    if target_match then target = target_match:upper() end
     if arch_match then arch = arch_match end
     if type_match then build_type = type_match end
 end
 
-if target ~= "BUILD" and target ~= "FONTS" then target = "PACKAGE" end
+if target ~= "BUILD" and target ~= "FONTS"
+    and target ~= "TESTISO" and target ~= "TESTELF" then target = "PACKAGE" end
 if build_type ~= "RELEASE" then build_type = "DEBUG" end
 if arch ~= "X86_64" then arch = "X86" end
 
@@ -32,8 +33,11 @@ dofile(paths.kernel.build_script)
 dofile(paths.config.build)
 dofile(paths.config.package)
 dofile(paths.config.fonts)
+dofile(paths.config.test)
 
 if target == "FONTS" then compile_fonts() end
 if target == "BUILD" then build() end
 if target == "PACKAGE" then package_iso() end
+if target == "TESTISO" then test_iso() end
+if target == "TESTELF" then test_elf() end
 -- also add clean target in future

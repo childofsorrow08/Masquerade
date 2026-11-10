@@ -139,6 +139,7 @@ define TEXT 1
 match =X86_64, ARCH { use64 }
 
     include "func/rand.inc"
+    include "resources/font_8x16.inc"
 
 restore TEXT
 segment readable ; rodata

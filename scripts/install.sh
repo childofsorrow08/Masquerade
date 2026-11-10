@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# This script installs all kernel
+# .elf files into /boot directory
+#
+# needed by me to test it on the
+# real hardware via GRUB
+
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,7 +19,7 @@ fi
 
 cd -- "$project_dir"
 
-# x64 kernel not works for now
+# x64 kernel doesn't work yet
 # bash "$script_dir/build/linux_build_debug_64.sh"
 # bash "$script_dir/build/linux_build_release_64.sh"
 bash "$script_dir/build/linux_build_debug_86.sh"

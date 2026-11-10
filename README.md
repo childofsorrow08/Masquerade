@@ -53,3 +53,14 @@ Then run the appropriate build script from the `scripts/build` directory:
 
 > [!TIP]
 > If you're as crazy as I am, you can install the kernels into your `/boot` directory (if you're using Linux) to test them using your bootloader by running this script: `scripts/install.sh`. I recommend GRUB and Multiboot2. Behavior with other bootloaders hasn't been tested, and Multiboot1 is currently not supported. You still need to add bootloader entries by yourself.
+
+## AI / Machine Learning
+
+I do not consent to this repository, its source code, documentation,
+or other contents being used as training data for generative AI or
+machine-learning models.
+
+Please do not use this project for model training, fine-tuning,
+dataset construction, or similar purposes.
+
+## Docs

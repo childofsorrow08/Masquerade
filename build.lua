@@ -11,7 +11,7 @@ for _, value in ipairs(arg) do
     if type_match then build_type = type_match end
 end
 
-local checktarget(target) {
+local function checktarget(target) {
     if target == "BUILD" then return true end
     if target == "PACKAGE" then return true end
 

@@ -13,8 +13,9 @@ fi
 
 cd -- "$project_dir"
 
-bash "$script_dir/build/linux_build_debug_64.sh"
-bash "$script_dir/build/linux_build_release_64.sh"
+# x64 kernel not works for now
+# bash "$script_dir/build/linux_build_debug_64.sh"
+# bash "$script_dir/build/linux_build_release_64.sh"
 bash "$script_dir/build/linux_build_debug_86.sh"
 bash "$script_dir/build/linux_build_release_86.sh"
 
@@ -23,10 +24,10 @@ if [[ ! -w "$boot_dir" && $EUID -ne 0 ]]; then
     install_command=(sudo install)
 fi
 
-"${install_command[@]}" -m 0644 \
-    kernel/build/x86_64bin-debug/kernel.elf "$boot_dir/masquerade64debug.elf"
-"${install_command[@]}" -m 0644 \
-    kernel/build/x86_64bin-release/kernel.elf "$boot_dir/masquerade64release.elf"
+# "${install_command[@]}" -m 0644 \
+#     kernel/build/x86_64bin-debug/kernel.elf "$boot_dir/masquerade64debug.elf"
+# "${install_command[@]}" -m 0644 \
+#     kernel/build/x86_64bin-release/kernel.elf "$boot_dir/masquerade64release.elf"
 "${install_command[@]}" -m 0644 \
     kernel/build/x86bin-debug/kernel.elf "$boot_dir/masquerade86debug.elf"
 "${install_command[@]}" -m 0644 \

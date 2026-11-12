@@ -2,7 +2,7 @@
 
 pkgs.mkShell {
     packages = with pkgs; [
-        lua
+        ruby
 
         grub2
         mtools

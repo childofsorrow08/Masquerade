@@ -5,13 +5,14 @@ if [[ -r /etc/os-release ]] && (
     . /etc/os-release
     [[ "${ID:-}" == nixos ]]
 ); then
-    exec nix-shell "$script_dir/../assets/shell.nix" --pure --run '
-        exec lua ./build.lua TARGET=BUILD BIN_TYPE=DEBUG ARCH=X86
+    export project_dir
+    exec nix-shell "$script_dir/../assets/shell.nix" --pure --keep project_dir --run '
+        exec ruby "$project_dir/build.rb" TARGET=BUILD BIN_TYPE=DEBUG ARCH=X86
     '
 fi
 
-exec "$project_dir/tools/lua-bin/linux/lua55" \
-    "$project_dir/build.lua" \
+exec ruby \
+    "$project_dir/build.rb" \
     TARGET=BUILD \
     BIN_TYPE=DEBUG \
     ARCH=X86

@@ -6,7 +6,6 @@ $current_os = case RbConfig::CONFIG["host_os"]
     else abort "[ERROR] Unsupported operating system"
 end
 
-require_relative "project.rb"
 require_relative "tools.rb"
 
 puts "[INFO] Current target: #{$build_target}"

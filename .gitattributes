@@ -14,6 +14,7 @@
 *.cmake							linguist-language=CMake
 *.mk							linguist-language=Makefile
 *.lua                           linguist-language=Lua
+*.rb                            linguist-language=Ruby
 
 # I don't want this in project statistic
 **/web/**						linguist-vendored
@@ -23,15 +24,17 @@
 
 **/fasm/**				        linguist-vendored
 **/fasm-bin/**				    linguist-vendored
-**/lua/**				        linguist-vendored
-**/lua-bin/**				    linguist-vendored
 
 # Binaries
 linux-x86                       -text
 linux-x86_64                    -text
-lua55                           -text
-luac55                          -text
 
 *.dll                           -text
 *.exe                           -text
 *.otb                           -text
+
+# deprecated, but may be needed in future
+lua55                           -text
+luac55                          -text
+**/lua/**				        linguist-vendored
+**/lua-bin/**				    linguist-vendored

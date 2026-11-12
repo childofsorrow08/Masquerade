@@ -24,13 +24,24 @@
 
 ## Building
 
-Clone the repository:
+Install `Ruby 3.1` or newer
 
 ```sh
-git clone https://github.com/childofsorrow08/Masquerade.git
+    git clone https://github.com/childofsorrow08/Masquerade.git
+    cd Masquerade
+    ruby build.rb
 ```
 
-Then run the appropriate build script from the `scripts/build` directory:
+To build an x86_64 debug kernel:
+
+```sh
+    ruby build.rb TARGET=BUILD ARCH=X86_64 BIN_TYPE=DEBUG
+```
+
+> [!WARNING]
+> Packaging requires `grub`, `mtools` and `xorriso`.
+
+You can also use one of the build scripts in `scripts/build`:
 
 | Build | Windows | Linux |
 | --- | --- | --- |
@@ -40,22 +51,7 @@ Then run the appropriate build script from the `scripts/build` directory:
 | x86_64 Debug | `windows_build_debug_64.bat` | `linux_build_debug_64.sh` |
 
 > [!TIP]
-> These scripts only compile the project's module binaries, but do not package them into an `.iso` image.
-> To create a bootable GRUB ISO, run Lua with `TARGET=PACKAGE`:
->
-> ```sh
-> lua build.lua TARGET=PACKAGE ARCH=X86 BIN_TYPE=DEBUG
-> ```
->
-> Use `ARCH=X86_64` or `BIN_TYPE=RELEASE` for other variants.
->
-> Packaging requires `grub` and `xorriso`.
-
-<!-- This is an HTML comment -->
-<!-- https://github.com/DavidAnson/markdownlint/blob/v0.41.1/doc/md028.md -->
-
-> [!TIP]
-> If you're as crazy as I am, you can install the kernels into your `/boot` directory (if you're using Linux) to test them using your bootloader by running this script: `scripts/install.sh`. I recommend GRUB and Multiboot2. Behavior with other bootloaders hasn't been tested, and Multiboot1 is currently not supported. You still need to add bootloader entries by yourself.
+> If you're as crazy as I am, you can test the kernels directly from your Linux boot menu. Run `scripts/install.sh` to install them into `/boot`, then add the bootloader entries manually. I recommend GRUB with Multiboot2. Other bootloaders are untested, and Multiboot1 is unsupported.
 
 ## AI / Machine Learning
 

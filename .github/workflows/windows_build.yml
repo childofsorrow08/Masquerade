@@ -25,6 +25,9 @@ jobs:
         mode: [debug, release]
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
       - name: Build
         shell: cmd
         env:

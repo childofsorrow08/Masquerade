@@ -25,6 +25,9 @@ jobs:
         mode: [debug, release]
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
       - name: Build
         env:
           BUILD_SCRIPT: scripts/build/linux_build_${{ matrix.mode }}_${{ matrix.arch }}.sh

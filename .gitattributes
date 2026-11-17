@@ -1,0 +1,9 @@
+# I don't want this in project statistic
+**/web/**						linguist-vendored
+**/scripts/**					linguist-vendored
+**/resources/**					linguist-vendored
+**/third-party/**				linguist-vendored
+
+# Binary files
+*.otb                           binary
+*.otf                           binary

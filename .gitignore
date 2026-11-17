@@ -1,0 +1,14 @@
+# Project dirs
+build/*
+deprecated/*
+
+# Generated files
+kernel/assets/*
+
+# VS code
+*.code-workspace
+.vscode/*
+
+# Binaries
+*.exe
+!assets/fonts/*.otb

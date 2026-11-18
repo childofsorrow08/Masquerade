@@ -1,0 +1,77 @@
+# ------------------------------- #
+#          Prerequisites          #
+# ------------------------------- #
+require 'rbconfig'
+require 'mkmf'
+
+# disabling mkmf.log
+MakeMakefile::Logging.instance_variable_set(:@logfile, File::NULL)
+
+current_os = case RbConfig::CONFIG['host_os']
+                when /mswin|msys|mingw|cygwin|bccwin|wince|emc/
+                    "windows"
+                when /linux/
+                    "linux"
+                else
+                    raise "[ERROR] Use windows or linux, your os not supported"
+                end
+
+# ------------------------------- #
+#              ARGS               #
+# ------------------------------- #
+build_target = nil
+$BUILD_ARCH = nil
+$BUILD_TYPE = nil
+
+ARGV.each do |argument|
+    key, value = argument.split("=", 2)
+    next if value.nil?
+
+    case key
+        when "TARGET" then build_target = value.upcase
+        when "ARCH" then $BUILD_ARCH = value.upcase
+        when "BIN_TYPE" then $BUILD_TYPE = value.upcase
+    end
+end
+
+build_target = "PACKAGE" unless
+    %w[BUILD PACKAGE BUILD_MQCIC BUILD_KERNEL].include?(build_target)
+
+$BUILD_ARCH = "X86" unless
+    %w[X86 X86_64].include?($BUILD_ARCH)
+
+$BUILD_TYPE = "DEBUG" unless
+    %w[DEBUG RELEASE].include?($BUILD_TYPE)
+
+# ------------------------------- #
+#          DEBUG PRINTING         #
+# ------------------------------- #
+
+puts <<~INFO
+    Current OS: #{current_os}
+    Build target: #{build_target}
+    Build arch: #{$BUILD_ARCH}
+    Build type: #{$BUILD_TYPE}
+INFO
+
+# ------------------------------- #
+#         CONFIGURATION           #
+# ------------------------------- #
+require_relative "conf/path.rb"
+$PATHS = current_paths(__dir__)
+
+require_relative "conf/helpers/include.rb"
+HELPERS.include_build_configs()
+
+$TOOLS = current_tools()
+
+# ------------------------------- #
+#            BUILDING             #
+# ------------------------------- #
+case build_target
+    when "BUILD" then TARGET.build()
+    when "PACKAGE" then TARGET.package()
+
+    when "BUILD_KERNEL" then KERNEL.build()
+    when "BUILD_MQCIC" then MQCIC.build()
+end

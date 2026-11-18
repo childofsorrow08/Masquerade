@@ -1,6 +1,6 @@
 # Project dirs
-build/*
-deprecated/*
+build
+deprecated
 
 *test.sh
 
@@ -9,8 +9,12 @@ kernel/assets/*
 
 # VS code
 *.code-workspace
-.vscode/*
+.vscode
 
 # Binaries
 *.exe
+*.otb
+*.otf
+
 !assets/fonts/*.otb
+!assets/fonts/*.otf

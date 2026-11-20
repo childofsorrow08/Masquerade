@@ -36,7 +36,7 @@ ARGV.each do |argument|
 end
 
 $BUILD_TARGET = "PACKAGE" unless
-    %w[BUILD PACKAGE BUILD_MQCIC BUILD_KERNEL].include?($BUILD_TARGET)
+    %w[BUILD PACKAGE TESTISO TESTELF BUILD_MQCIC BUILD_KERNEL].include?($BUILD_TARGET)
 
 $BUILD_ARCH = "X86" unless
     %w[X86 X86_64].include?($BUILD_ARCH)
@@ -73,6 +73,9 @@ $ROOT = __dir__
 case $BUILD_TARGET
     when "BUILD" then TARGET.build()
     when "PACKAGE" then TARGET.package()
+
+    when "TESTISO" then TARGET.testiso()
+    when "TESTELF" then TARGET.testelf()
 
     when "BUILD_KERNEL" then KERNEL.build()
     when "BUILD_MQCIC" then MQCIC.build()

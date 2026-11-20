@@ -45,6 +45,7 @@ def paths(root) {
         tools: File.join(root, "conf/tools.rb"),
 
         target: {
+            test: File.join(root, "conf/target/test.rb"),
             build: File.join(root, "conf/target/build.rb"),
             package: File.join(root, "conf/target/package.rb")
         },

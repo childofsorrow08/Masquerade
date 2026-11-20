@@ -41,6 +41,18 @@ def current_tools()
         end
     end
 
+    # tools for testing
+    needed = %w[TESTELF TESTISO].include?($BUILD_TARGET)
+    if needed == true then
+        qemu_path = find_executable('qemu-system-x86_64')
+        if qemu_path != nil then
+            puts "[INFO] QEMU path: " + qemu_path
+            tools[:testing][:qemu] = qemu_path
+        else
+            raise "[ERROR] QEMU not found"
+        end
+    end
+
     return tools
 end
 
@@ -57,5 +69,9 @@ def tools() {
         mkrescue: nil,
         mkfont: nil,
         xorriso: nil
+    },
+
+    testing: {
+        qemu: nil
     }
 } end

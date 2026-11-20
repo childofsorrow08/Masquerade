@@ -14,6 +14,11 @@ _start32:
     cli
     cld
 
+    mov esp, stack_top
+
+    cmp eax, 0x36D76289
+    jnz _bad_multiboot
+
     .cycle:
         hlt
         jmp .cycle

@@ -19,7 +19,7 @@ current_os = case RbConfig::CONFIG['host_os']
 # ------------------------------- #
 #              ARGS               #
 # ------------------------------- #
-build_target = nil
+$BUILD_TARGET = nil
 $BUILD_ARCH = nil
 $BUILD_TYPE = nil
 
@@ -28,14 +28,14 @@ ARGV.each do |argument|
     next if value.nil?
 
     case key
-        when "TARGET" then build_target = value.upcase
+        when "TARGET" then $BUILD_TARGET = value.upcase
         when "ARCH" then $BUILD_ARCH = value.upcase
         when "BIN_TYPE" then $BUILD_TYPE = value.upcase
     end
 end
 
-build_target = "PACKAGE" unless
-    %w[BUILD PACKAGE BUILD_MQCIC BUILD_KERNEL].include?(build_target)
+$BUILD_TARGET = "PACKAGE" unless
+    %w[BUILD PACKAGE BUILD_MQCIC BUILD_KERNEL].include?($BUILD_TARGET)
 
 $BUILD_ARCH = "X86" unless
     %w[X86 X86_64].include?($BUILD_ARCH)
@@ -49,7 +49,7 @@ $BUILD_TYPE = "DEBUG" unless
 
 puts <<~INFO
     Current OS: #{current_os}
-    Build target: #{build_target}
+    Build target: #{$BUILD_TARGET}
     Build arch: #{$BUILD_ARCH}
     Build type: #{$BUILD_TYPE}
 INFO
@@ -68,7 +68,7 @@ $TOOLS = current_tools()
 # ------------------------------- #
 #            BUILDING             #
 # ------------------------------- #
-case build_target
+case $BUILD_TARGET
     when "BUILD" then TARGET.build()
     when "PACKAGE" then TARGET.package()
 

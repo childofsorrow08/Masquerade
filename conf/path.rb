@@ -1,13 +1,39 @@
+# can't decide whether defining all the paths
+# in the project as a single array was
+# the best or worst idea ever
+
 def current_paths(root)
     paths = paths(root)
 
     case $BUILD_ARCH
         when "X86"
+            # kernel binary
             paths[:modules][:kernel][:binary] =
                 File.join(root, "kernel/build/86/kernel.elf")
+
+            paths[:modules][:kernel][:abinary] =
+                File.join(root, "build/86/kernel.elf")
+
+            # iso image and iso image dir
+            paths[:project][:iso] =
+                File.join(root, "build/86/masquerade.iso")
+
+            paths[:project][:isodir] =
+                File.join(root, "build/86/iso")
         when "X86_64"
+            # kernel binary
             paths[:modules][:kernel][:binary] =
                 File.join(root, "kernel/build/64/kernel.elf")
+
+            paths[:modules][:kernel][:abinary] =
+                File.join(root, "build/64/kernel.elf")
+
+            # iso image and iso image dir
+            paths[:project][:iso] =
+                File.join(root, "build/64/masquerade.iso")
+
+            paths[:project][:isodir] =
+                File.join(root, "build/64/iso")
     end
 
     return paths
@@ -40,11 +66,19 @@ def paths(root) {
         }
     },
 
+    project: {
+        build: File.join(root, "build"),
+
+        iso: nil,
+        isodir: nil,
+    },
+
     modules: {
         kernel: {
             build_script: File.join(root, "kernel/build.rb"),
 
             binary: nil,
+            abinary: nil,
 
             assets: {
                 fonts: {

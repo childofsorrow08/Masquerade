@@ -12,7 +12,8 @@ def current_tools()
     end
 
     # tools for packaging
-    if $BUILD_TARGET == "PACKAGE" then
+    needed = %w[PACKAGE TESTELF TESTISO].include?($BUILD_TARGET)
+    if needed == true then
         print "[INFO] "
         grub_mkrescue_path = find_executable('grub-mkrescue')
         if grub_mkrescue_path != nil then

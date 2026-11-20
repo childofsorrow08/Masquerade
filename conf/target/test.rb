@@ -12,11 +12,18 @@ class TARGET
 
         puts "[INFO] Starting QEMU"
         status = system($TOOLS[:testing][:qemu], *args)
-
-        return status
     end
 
     def self.testiso()
+        status = TARGET.package()
+        if status != 0 then return status end
 
+        args = [
+            "-cdrom",
+            $PATHS[:project][:iso]
+        ]
+
+        puts "[INFO] Starting QEMU"
+        status = system($TOOLS[:testing][:qemu], *args)
     end
 end

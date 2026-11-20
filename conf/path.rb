@@ -1,4 +1,19 @@
-def current_paths(root) {
+def current_paths(root)
+    paths = paths(root)
+
+    case $BUILD_ARCH
+        when "X86"
+            paths[:modules][:kernel][:binary] =
+                File.join(root, "kernel/build/86/kernel.elf")
+        when "X86_64"
+            paths[:modules][:kernel][:binary] =
+                File.join(root, "kernel/build/64/kernel.elf")
+    end
+
+    return paths
+end
+
+def paths(root) {
     config_files: {
         path: File.join(root, "conf/path.rb"),
         tools: File.join(root, "conf/tools.rb"),
@@ -29,11 +44,13 @@ def current_paths(root) {
         kernel: {
             build_script: File.join(root, "kernel/build.rb"),
 
+            binary: nil,
+
             assets: {
                 fonts: {
                     OxProto: File.join(root, "kernel/assets/OxProto.inc"),
-                }
-            }
+                },
+            },
         },
 
         mqcic: {

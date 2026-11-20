@@ -1,3 +1,16 @@
+# Used languages
+*.asm                           linguist-language=Assembly
+*.inc                           linguist-language=Assembly
+
+*.cpp                           linguist-language=C++
+*.hpp                           linguist-language=C++
+
+*.c                             linguist-language=C
+*.h                             linguist-language=C
+
+*.rb                            linguist-language=Ruby
+
+
 # I don't want this in project statistic
 **/web/**						linguist-vendored
 **/scripts/**					linguist-vendored

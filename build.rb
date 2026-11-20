@@ -66,6 +66,7 @@ HELPERS.include_build_configs()
 
 $TOOLS = current_tools()
 
+$ROOT = __dir__
 # ------------------------------- #
 #            BUILDING             #
 # ------------------------------- #

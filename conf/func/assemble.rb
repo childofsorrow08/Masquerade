@@ -3,13 +3,14 @@ class FUNC
 
     # f because fasm
     def self.fassemble(source, output, flags = [])
-        bin = $TOOLS.fasm
+        bin = $TOOLS[:fasm][:assembler]
 
-        arguments = ["-dARCH=#{$build_arch}",
-                "-dBIN_TYPE=#{$build_type}",
+        arguments = ["-dARCH=#{$BUILD_ARCH}",
+                "-dBIN_TYPE=#{$BUILD_TYPE}",
                 source, output] + flags
 
         puts "[INFO] Assembling: #{([bin] + arguments).inspect}"
-        run_command(bin, arguments)
+        status = system(bin, *arguments) ? 0 : 1
+        return status
     end
 end

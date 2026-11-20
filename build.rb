@@ -1,6 +1,7 @@
 # ------------------------------- #
 #          Prerequisites          #
 # ------------------------------- #
+require 'fileutils'
 require 'rbconfig'
 require 'mkmf'
 

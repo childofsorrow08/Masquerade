@@ -2,7 +2,10 @@
 build
 deprecated
 
+# Project files
 *test.sh
+log*.txt
+serial*.txt
 
 # Generated files
 kernel/assets/*

@@ -3,11 +3,15 @@ define TEXT 1
 
 match =X86_64, ARCH { use32 }
 
+    include "boot/gdt.inc"
+
     include "func/bad_multiboot.inc"
 
 match =X86_64, ARCH { use64 }
 
     include "kernel.inc"
+
+    include "func/serial_write.inc"
 
 restore TEXT
 segment readable ; rodata

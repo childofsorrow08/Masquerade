@@ -1,7 +1,7 @@
 class KERNEL
-    public
+    private
 
-    def self.build()
+    def self.compile()
         bin = $PATHS[:modules][:kernel][:binary]
         src_file = File.join($ROOT, "kernel/src/boot.asm")
 
@@ -28,5 +28,30 @@ class KERNEL
 
         puts "[INFO] Kernel assembled and ready: #{bin}"
         return status
+    end
+
+    def self.update_timestamps()
+        Dir.glob(File.join($ROOT, "kernel/src/**/*.{inc,asm}")).each do |file|
+            FUNC.create_timestamp(file)
+        end
+    end
+
+    public
+
+    def self.build()
+        files = Dir.glob(File.join($ROOT, "kernel/src/**/*.{inc,asm}"))
+        outdated = files.reject { |file| FUNC.check_timestamp(file) }
+
+        bin = $PATHS[:modules][:kernel][:binary]
+
+        if outdated.empty? && File.file?(bin)
+            puts "[INFO] All source files are up to date"
+            puts "[INFO] Skipping kernel building"
+            return 2
+        else
+            status = compile()
+            update_timestamps()
+            return status
+        end
     end
 end

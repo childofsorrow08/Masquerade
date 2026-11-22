@@ -2,6 +2,7 @@
 #          Prerequisites          #
 # ------------------------------- #
 require 'fileutils'
+require 'pathname'
 require 'rbconfig'
 require 'mkmf'
 

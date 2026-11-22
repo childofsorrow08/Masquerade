@@ -51,7 +51,8 @@ def paths(root) {
         },
 
         func: {
-            assemble: File.join(root, "conf/func/assemble.rb")
+            assemble: File.join(root, "conf/func/assemble.rb"),
+            timestamp: File.join(root, "conf/func/timestamp.rb")
         },
 
         helpers: {

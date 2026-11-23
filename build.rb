@@ -10,13 +10,13 @@ require 'mkmf'
 MakeMakefile::Logging.instance_variable_set(:@logfile, File::NULL)
 
 current_os = case RbConfig::CONFIG['host_os']
-                when /mswin|msys|mingw|cygwin|bccwin|wince|emc/
-                    "windows"
-                when /linux/
-                    "linux"
-                else
-                    raise "[ERROR] Use windows or linux, your os not supported"
-                end
+    when /mswin|msys|mingw|cygwin|bccwin|wince|emc/
+        "windows"
+    when /linux/
+        "linux"
+    else
+        raise "[ERROR] Use windows or linux, your os not supported"
+    end
 
 # ------------------------------- #
 #              ARGS               #

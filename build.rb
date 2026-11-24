@@ -26,13 +26,13 @@ $BUILD_ARCH = nil
 $BUILD_TYPE = nil
 
 ARGV.each do |argument|
-    key, value = argument.split("=", 2)
+    key, value = argument.upcase.split("=", 2)
     next if value.nil?
 
     case key
-        when "TARGET" then $BUILD_TARGET = value.upcase
-        when "ARCH" then $BUILD_ARCH = value.upcase
-        when "BIN_TYPE" then $BUILD_TYPE = value.upcase
+        when "TARGET" then $BUILD_TARGET = value
+        when "ARCH" then $BUILD_ARCH = value
+        when "BIN_TYPE" then $BUILD_TYPE = value
     end
 end
 

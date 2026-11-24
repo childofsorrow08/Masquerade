@@ -10,7 +10,7 @@ class TARGET
         args += [
             "-serial", "file:#{serial_log}",
             "-D", debug_log,
-            "-d", "guest_errors,unimp",
+            "-d", "int,cpu_reset,guest_errors,unimp",
             "-monitor", "none"
         ]
 
@@ -22,8 +22,7 @@ class TARGET
     public
 
     def self.testelf()
-        status = KERNEL.build()
-        if status != 0 then return status end
+        KERNEL.build()
 
         args = [
             "-kernel",
@@ -34,8 +33,7 @@ class TARGET
     end
 
     def self.testiso()
-        status = TARGET.package()
-        if status != 0 then return status end
+        TARGET.package()
 
         args = [
             "-cdrom",

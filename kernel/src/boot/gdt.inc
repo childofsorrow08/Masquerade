@@ -1,27 +1,31 @@
-match =X86, ARCH {
+NULL_SEL = 0x00
+CODE32_SEL = 0x08
+DATA_SEL = 0x10
+CODE64_SEL = 0x18
 
 gdt_init:
-    mov eax, [esp + 4]
-    lgdt [eax]
+    lgdt [gdt_pointer]
 
-    mov ax, 0x10
+    mov ax, DATA_SEL
     mov ds, ax
     mov es, ax
     mov fs, ax
     mov gs, ax
     mov ss, ax
 
-    jmp 0x08:.flush
+    jmp CODE32_SEL:.flush
 
     .flush:
         jmp after_gdt
 
-}
+align 8
+gdt_start:
+    dq 0x0000000000000000 ; Null descriptor
+    dq 0x00CF9A000000FFFF ; 32-bit code segment
+    dq 0x00CF92000000FFFF ; Data segment
+    dq 0x00AF9A000000FFFF ; 64-bit code segment
+gdt_end:
 
-match =X86_64, ARCH {
-
-}
-
-
-
-
+gdt_pointer:
+    dw gdt_end - gdt_start - 1
+    dd gdt_start

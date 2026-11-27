@@ -21,12 +21,19 @@ _start32:
     cmp eax, 0x36D76289
     jnz _bad_multiboot
 
+    call gdt_init
+    call paging_init
+
+match =X86_64, ARCH {
     ; jmp helps avoid 32 bit return adress in stack
     ; in case we using x64 arch
-    jmp gdt_init
-    after_gdt:
-    match =X86_64, ARCH { use64 }
-    match =X86_64, ARCH { mov rsp, stack_top }
+    jmp lmode_init
+
+    use64
+
+_start64:
+    mov rsp, stack_top
+}
 
     call _serial_init
     serial msg_debug_gdt

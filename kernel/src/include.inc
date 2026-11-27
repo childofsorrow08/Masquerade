@@ -9,7 +9,6 @@ match =X86_64, ARCH { use32 }
     include "func/vga.inc"
     include "func/serial_write.inc"
 
-    include "err_handle/bad_arch.inc"
     include "err_handle/bad_multiboot.inc"
 
     include "boot/longmode.inc"

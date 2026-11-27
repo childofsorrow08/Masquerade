@@ -1,4 +1,9 @@
-_bad_multiboot:
+check_multiboot:
+    cmp eax, 0x36D76289
+    jnz .bad_multiboot
+    ret
+
+    .bad_multiboot:
     ; don't know under what circumstances this might happen,
     ; but if there's just some junk in place of the magic number,
     ; we simply do nothing

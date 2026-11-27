@@ -18,8 +18,7 @@ _start32:
 
     mov esp, stack_top
 
-    cmp eax, 0x36D76289
-    jnz _bad_multiboot
+    call check_multiboot
 
     call gdt_init
     call paging_init

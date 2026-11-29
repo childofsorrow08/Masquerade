@@ -10,7 +10,8 @@ class PATHS
 
     private
     def self.paths() {
-
+        linker_script: File.join($ROOT, "conf/conf/linker.ld"),
+        grub_cfg: File.join($ROOT, "conf/conf/grub.cfg"),
     } end
 
     private_class_method :paths

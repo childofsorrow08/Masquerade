@@ -4,7 +4,7 @@ SECTIONS
 {
     . = 1M;
 
-    .multiboot : { *(.multiboot*) }
+    .multiboot : { *(.multiboot1*) *(.multiboot2*) }
     .text : { *(.text*) }
     .rodata : { *(.rodata*) }
     .data : { *(.data*) }

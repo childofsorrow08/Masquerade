@@ -12,19 +12,30 @@ require 'json'
 #                 ARGS PARSING                  #
 # --------------------------------------------- #
 
-$BUILD_TARGET = "package" unless
-    ARGV.find { |arg| arg =~ /^target=(.*)/i } && ($BUILD_TARGET = $1.downcase)
+$BUILD_TARGET = ARGV.find { |arg| arg =~ /^target=(.*)/i }
+if $BUILD_TARGET
+    $BUILD_TARGET = $1.downcase
 
-$BUILD_ARCH = "x86_64" unless
-    ARGV.find { |arg| arg =~ /^arch=(.*)/i } && ($BUILD_ARCH = $1.downcase)
+    unless %w[build package testiso testelf clear].include?($BUILD_TARGET)
+        puts("[WARN] Unknown target '#{$BUILD_TARGET}', using default: package")
+        $BUILD_TARGET = "package"
+    end
+else
+    $BUILD_TARGET = "package"
+end
 
-raise "[ERROR] Wrong target: #{$BUILD_TARGET}" unless
-    %w[build package testiso testelf clear
-        buildkernel].include?($BUILD_TARGET)
+$BUILD_ARCH = ARGV.find { |arg| arg =~ /^arch=(.*)/i }
+if $BUILD_ARCH
+    $BUILD_ARCH = $1.downcase
 
-raise "[ERROR] Wrong arch: #{$BUILD_ARCH}" unless
-    %w[x86 x86_64].include?($BUILD_ARCH)
-
+    unless %w[x86 x86_64].include?($BUILD_ARCH)
+        puts("[WARN] Unknown architecture '#{$BUILD_ARCH}', using default: x86_64")
+        $BUILD_ARCH = "x86_64"
+    end
+else
+    $BUILD_ARCH = "x86_64"
+end
+    
 # --------------------------------------------- #
 #          TOOLS AND PATHS MANAGING             #
 # --------------------------------------------- #
@@ -54,6 +65,5 @@ case $BUILD_TARGET
     when "testelf"
 
     when "clear"
-
-    when "buildkernel"
+        
 end
